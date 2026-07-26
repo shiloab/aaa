@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="panel" id="panel">
+    <div class="display" id="display">
+      <div class="expression" id="expression" data-state="empty"></div>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="icon-btn" id="recentsBtn" aria-label="Recents">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="black" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M12 7v5l3.5 2"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="backspaceBtn" aria-label="Backspace">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6H8l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/>
+          <path d="M18 10l-4 4M14 10l4 4"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key key-clear" data-key="C">C</button>
+      <button class="key" data-key="()">()</button>
+      <button class="key" data-key="%">%</button>
+      <button class="key" data-key="/">÷</button>
+
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key" data-key="*">×</button>
+
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="+">+</button>
+
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="-">−</button>
+
+      <button class="key" data-key="+/-">+/-</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key" data-key=".">.</button>
+      <button class="key key-equals" data-key="=">=</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="recentsOverlay">
+    <div class="modal-card" id="recentsCard">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="black" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M12 7v5l3.5 2"/>
+          </svg>
+          <span>Recents</span>
+        </div>
+        <button class="clear-all-link" id="clearAllBtn">Clear all</button>
+      </div>
+      <div class="recents-list" id="recentsList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

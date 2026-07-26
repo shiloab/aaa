@@ -1,0 +1,178 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f2f2f4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100%;
+}
+
+.panel {
+  width: 375px;
+  max-width: 100vw;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 24px 24px;
+  position: relative;
+}
+
+.display {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 10px 4px 30px;
+}
+
+.expression {
+  font-size: 48px;
+  color: #111;
+  font-weight: 400;
+  min-height: 58px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.preview {
+  font-size: 30px;
+  color: #1eb8c4;
+  min-height: 38px;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.preview.is-final {
+  color: #1eb8c4;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px 20px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.key {
+  background: #e9e9ec;
+  border: none;
+  border-radius: 18px;
+  font-size: 26px;
+  color: #111;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  cursor: pointer;
+  aspect-ratio: 1 / 0.85;
+  transition: transform 0.05s ease;
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key-clear {
+  color: #ff3b30;
+}
+
+.key-equals {
+  background: #1eb8c4;
+  color: #ffffff;
+}
+
+/* Recents modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 66vw;
+  height: 55vh;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 18px 10px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.clear-all-link {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.recents-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recents-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 16px;
+  color: #222;
+}
+
+.recents-row .entry-text {
+  overflow-wrap: anywhere;
+}
+
+.recents-row .delete-btn {
+  background: none;
+  border: none;
+  color: #bbb;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
